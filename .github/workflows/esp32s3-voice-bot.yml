@@ -1,0 +1,23 @@
+name: ESP32-S3 Voice Bot build
+
+on:
+  pull_request:
+    paths:
+      - "ESP32S3_Voice_Bot/**"
+      - ".github/workflows/esp32s3-voice-bot.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Use example config
+        run: cp ESP32S3_Voice_Bot/config.example.h ESP32S3_Voice_Bot/config.h
+      - name: Compile
+        run: arduino-cli compile --profile supermini --warnings all ESP32S3_Voice_Bot

@@ -1,0 +1,13 @@
+profiles:
+  supermini:
+    notes: ESP32-S3 Super Mini (ESP32-S3FH4R2, 4MB flash, 2MB QSPI PSRAM)
+    fqbn: esp32:esp32:esp32s3:CDCOnBoot=cdc,PSRAM=enabled,FlashSize=4M,FlashMode=dio,PartitionScheme=huge_app
+    platforms:
+      - platform: esp32:esp32 (3.3.10)
+        platform_index_url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+    libraries:
+      - Adafruit SSD1306 (2.5.17)
+      - Adafruit GFX Library (1.12.4)
+      - Adafruit BusIO (1.17.4)
+
+default_profile: supermini
